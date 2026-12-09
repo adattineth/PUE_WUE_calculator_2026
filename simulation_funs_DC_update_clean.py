@@ -19,7 +19,8 @@
 #   kg water / kg dry air; Lei divides H by 1000 to work in kJ/kg, so kW / (kJ/kg) = kg/s.
 #   WUE = 3600 * water (kg/s) / IT (kW), in L/kWh of IT energy.
 #   Names: T temperature, H enthalpy, d humidity ratio, dp dew point, m mass flow, Q heat, P power.
-#   Suffixes: _oa outside air, _sa supply air, _ra return air, _cd conditioned outside air, _sfw / _rfw supply / return facility water, _up / _lw upper / lower limit.
+#   Suffixes: _oa outside air, _sa supply air, _ra return air, _cd conditioned outside air, _sfw / _rfw supply /
+#   return facility water, _up / _lw upper / lower limit.
 #
 # Yearly PUE and WUE: weight the hours by IT energy (sum of P_DC / sum of P_IT) when the IT load varies.
 
@@ -391,7 +392,8 @@ def Chiller_system(T_up,T_lw,dp_up,dp_lw,RH_up,RH_lw,T_oa,RH_oa,P_oa,delta_T_air
 # A chiller reaches a fraction eta of the Carnot COP between its evaporating and condensing temperatures:
 #   COP = eta * T_e / (T_c - T_e),  T_e = T_chw - dT_e,  T_c = T_cond_in + dT_c  (K)
 # eta comes from the rated COP. Water-cooled chillers: eta changes with the lift (cop_eta_carnot). Air-cooled
-# chillers and DX: constant eta with a minimum lift (cop_carnot). No part-load term.
+# chillers and DX: constant eta with a minimum lift (cop_carnot); for DX, eta comes from the rated NSenCOP of CRAC
+# units (eta_dx). No part-load term.
 # At the end of this part, the Kadj curve of ASHRAE 90.1 as an alternative for the water-cooled chiller (not used).
 T_CHW_RATED = 6.7          # degC, leaving chilled water at the AHRI 550/590 rating point
 T_COND_RATED_WATER = 29.4  # degC, water entering the condenser (water-cooled)
@@ -485,8 +487,8 @@ def cop_kadj(T_chw, T_cond_lvg, COP_ref, below_min='hold', clamp_evap=True):
 
 # PART 6 - NEW COMPONENTS
 # Liquid cooling (heat split, CDU), dry cooler, adiabatic pads, and the approach of the open cooling tower.
-# The heat exchangers keep a fixed approach as in Lei (plate heat exchanger AT_HE, CDU AT_cdu, dry cooler AT_dry);
-# the open tower is the exception, its approach follows the wet bulb (tower_approach).
+# The plate heat exchanger and the CDU keep a fixed approach as in Lei (AT_HE, AT_cdu). The dry cooler (AT_dry at its
+# design point) and the open tower are effectiveness-NTU models, so their approach changes every hour.
 def liquid_heat_split(P_IT, f_liquid):
     """Split the IT heat between the liquid loop (cold plates, share f_liquid) and the room air.
     Returns (Q_liquid, Q_air_IT). The UPS, distribution and lighting losses are room air heat, added in the archetype."""

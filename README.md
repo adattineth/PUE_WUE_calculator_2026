@@ -67,12 +67,12 @@ Each call solves one hour as a steady state, per kW of IT power.
    concentration. The tower fan slows down when the loops are fully free or the chiller is at its lift floor.
 5. Dry and hybrid: a dry cooler with a fixed coil (effectiveness-NTU, UA from the vendor design point) in series with
    an air-cooled trim chiller. The loop water flow follows the load at a fixed temperature difference, as for the pumps,
-   so at part load the coil sees less water; the fans run at the lowest speed that carries the load. The dry cooler is bypassed when its fans cost more than the
-   chiller power they save. Hybrid: wetted pads cool the inlet air (saturation efficiency 0.75) only when the dry cooler
+   so at part load the coil sees less water; the fans run at the lowest speed that carries the load. The dry cooler is
+   bypassed when its fans cost more than the chiller power they save. Hybrid: wetted pads cool the inlet air (saturation efficiency 0.75) only when the dry cooler
    at full fan speed misses its setpoint (vendor "water saver" rule); pad water = evaporation + drift + blowdown.
 6. Airside economizer: outside air is used when, after mixing with return air, humidification or (4(a), 4(d))
    evaporative media for hot air, it fits the supply envelope. Otherwise the hour runs the 2(b) or 2(e) plant.
-7. Chillers and DX: COP = eta T_e / (T_c - T_e). T_e follows the chilled water, T_c the condenser water (tower) or the
+7. Chillers and DX: COP = eta T_e / (T_c - T_e). T_e follows the chilled water (DX: the coil), T_c the condenser water (tower) or the
    outdoor air. Water-cooled: eta(lift) from the median of 42 large centrifugal chillers (EnergyPlus Chillers.idf), the
    COP held below 55 °F condenser water. Air-cooled and DX: constant eta. Level: ASHRAE 90.1 minimum COP for chillers;
    for DX the DOE minimum NSenCOP of air-cooled downflow CRACs (10 CFR 431.97) at the AHRI 1360 rating (return air 85 °F,
